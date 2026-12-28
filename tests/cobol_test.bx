@@ -6,11 +6,11 @@ fn bytes(xs: List[Int]) -> Bytes {
 }
 
 fn account() -> Bytes {
-  fs.read_bytes("testdata/account.bin") ?? "".to_bytes()
+  fs.read_bytes("tests/data/account.bin") ?? "".to_bytes()
 }
 
 fn mixed() -> cobol.Layout {
-  cobol.copybook(fs.read("testdata/mixed.cpy") ?? "") ?? cobol.Layout([], 0)
+  cobol.copybook(fs.read("tests/data/mixed.cpy") ?? "") ?? cobol.Layout([], 0)
 }
 
 fn missing(b: Bytes?) -> Bool {
@@ -236,7 +236,7 @@ fn test_amount() {
 // ------------------------------------------------------------ copybooks
 
 fn test_fixed_format_copybook() {
-  let l = cobol.copybook(fs.read("testdata/customer.cpy") ?? "") ?? cobol.Layout([], 0)
+  let l = cobol.copybook(fs.read("tests/data/customer.cpy") ?? "") ?? cobol.Layout([], 0)
   assert_eq(l.size, 100)
   assert_eq(l.fields.len(), 5)
   let balance = l.field("balance") ?? l.fields[0]

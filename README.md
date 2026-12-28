@@ -37,7 +37,7 @@ fn report(path: String) -> ! {
 
 `bench/totals_cores.bx` is the same job on every CPU core: one process per core totals its own part of the file (`file.seek`, `os.cores()`), 0.10 s for the 2 GB file on 8 cores.
 
-`examples/account.bx` reads a sample record (`testdata/account.bin`) with its copybook and prints every field: `cd examples && binx run account.bx`.
+`examples/account.bx` reads a sample record (`tests/data/account.bin`) with its copybook and prints every field: `cd examples && binx run account.bx`.
 
 ## Copybooks
 

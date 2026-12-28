@@ -16,7 +16,7 @@ fn show(copybook: String, record: String) -> ! {
 }
 
 fn main() {
-  match show("../testdata/mixed.cpy", "../testdata/account.bin") {
+  match show("../tests/data/mixed.cpy", "../tests/data/account.bin") {
     ok -> {}
     err(e) -> print("error: {e.message}")
   }
