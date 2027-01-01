@@ -345,3 +345,10 @@ fn test_fixed_format_columns_with_accents() {
   assert_eq(l.size, 5)
   assert_eq(l.fields[1].name, "B")
 }
+
+// A letter that a picture can't have is named whole, and the place after a count too.
+fn test_pictures_with_letters_outside_ascii() {
+  assert_eq(copybook_error("01 A PIC é.\n"), "copybook entry `01 A PIC é`: PIC é uses `é`; this reader knows S, 9, V, X and A")
+  assert_eq(copybook_error("01 A PIC X漢.\n"), "copybook entry `01 A PIC X漢`: PIC X漢 uses `漢`; this reader knows S, 9, V, X and A")
+  assert_eq(copybook_error("01 A PIC Z(3).\n"), "copybook entry `01 A PIC Z(3)`: PIC Z(3) uses `Z`; this reader knows S, 9, V, X and A")
+}

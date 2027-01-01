@@ -431,6 +431,7 @@ fn picture(pic: String, entry: String) -> Picture! {
   let p = pic.upper()
   while i < p.len() {
     let c = p.byte(i)
+    let at = i
     var count = 1
     if i + 1 < p.len() and p.byte(i + 1) == 40 {
       let close = match p.slice(i + 1, p.len()).find(")") {
@@ -459,13 +460,22 @@ fn picture(pic: String, entry: String) -> Picture! {
       text = true
       chars += count
     } else {
-      return error("copybook entry `{entry}`: PIC {pic} uses `{p.slice(i - 1, i)}`; this reader knows S, 9, V, X and A")
+      return error("copybook entry `{entry}`: PIC {pic} uses `{letter_at(p, at)}`; this reader knows S, 9, V, X and A")
     }
   }
   if chars == 0 {
     return error("copybook entry `{entry}`: PIC {pic} has no positions")
   }
   Picture(digits, scale, signed, not text, chars)
+}
+
+// The whole letter at `at`: one outside ASCII takes two to four bytes.
+private fn letter_at(s: String, at: Int) -> String {
+  var end = at + 1
+  while end < s.len() and s.byte(end) & 0xC0 == 0x80 {
+    end++
+  }
+  s.slice(at, end)
 }
 
 // The size in bytes of a number with `digits` digits.
