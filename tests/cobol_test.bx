@@ -335,3 +335,13 @@ fn test_fixed_format_comments_and_columns() {
   assert_eq(l.size, 2)
   assert_eq(l.fields[0].name, "A")
 }
+
+// A column is a letter, also one of several bytes: where the code begins, in a comment, and
+// where the line is cut.
+fn test_fixed_format_columns_with_accents() {
+  let b = "000500     05 B PIC X(3) VALUE 'été'."
+  let text = "000100* café\n000200é\n000300 01 R.\n000400     05 A PIC X(2).".pad_right(72 + 34, " ") + "éDENTIFY\n" + b.pad_right(72, " ") + "éDENTIFY\n"
+  let l = cobol.copybook(text) ?? cobol.Layout([], 0)
+  assert_eq(l.size, 5)
+  assert_eq(l.fields[1].name, "B")
+}

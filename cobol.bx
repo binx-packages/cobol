@@ -356,6 +356,23 @@ fn number(rec: Bytes, f: Field) -> Decimal {
   amount(integer(rec, f), f.scale)
 }
 
+// The byte where column `n` begins, counted from 0: a letter takes one column, however many
+// bytes it has. The line's end when it's shorter.
+private fn column(line: String, n: Int) -> Int {
+  var at = 0
+  var letters = 0
+  while at < line.len() {
+    if line.byte(at) & 0xC0 != 0x80 {
+      if letters == n {
+        return at
+      }
+      letters += 1
+    }
+    at += 1
+  }
+  at
+}
+
 // A copybook's text without comments, sequence numbers (columns 1-6) and
 // the identification area (after column 72). It is fixed format when every
 // line starts with 6 digits or spaces (the sequence area), as on a
@@ -375,7 +392,7 @@ fn copybook_code(text: String) -> String {
       if line.len() <= 6 or line.byte(6) == 42 or line.byte(6) == 47 {
         continue
       }
-      parts.push(line.slice(7, line.len() < 72 ? line.len() : 72))
+      parts.push(line.slice(column(line, 7), column(line, 72)))
     } else if not line.trim().starts_with("*>") {
       parts.push(line)
     }
